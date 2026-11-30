@@ -1,0 +1,11 @@
+Priya S
+Hyderabad
+
+EXPERIENCE
+QA Automation Engineer, TestPro Pvt Ltd (03/2022 - 11/2026)
+Selenium WebDriver, Java, TestNG, Cucumber, Jenkins, API testing with Postman and Rest Assured
+Software Test Engineer - QualityFirst (2019 - 2022)
+Manual testing, JIRA, SQL
+
+EDUCATION
+MCA, Osmania University, 2019

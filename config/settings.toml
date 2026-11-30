@@ -1,0 +1,35 @@
+# Job board settings. Edit, save, and the next collection uses them.
+# Lines starting with # are notes.
+
+[excel]
+file = "config/career_links.xlsx"   # the list of career pages
+sheet = "Working Links"             # sheet to read; leave "" to use the first sheet
+url_column = "Career URL"           # column holding the links
+company_column = "Company"          # optional column; if missing, the name comes from the site
+
+[collection]
+workers = 16                  # websites collected at the same time
+delay_seconds = 1.5           # pause between two requests to the SAME website
+timeout_seconds = 20
+max_jobs_per_site = 150
+max_seconds_per_site = 120    # stop reading a slow site after this long
+follow_links_per_site = 12    # for plain career pages: job pages opened per site
+user_agent = "PlacementJobBoard/1.0 (job vacancy collection for a campus placement team)"
+
+[filters]
+india_only = true             # keep only jobs located in India (or remote for India)
+it_jobs_only = true           # keep only IT / software roles
+exclude_internships = true
+max_age_days = 30             # hide jobs posted (or first seen) more than this many days ago
+keep_unseen_days = 3          # keep a job this many days after a failed check of its site
+
+[board]
+title = "Placement Job Board"
+locations = ["Bangalore", "Chennai", "Coimbatore", "Hyderabad"]   # buttons; everything else in India = "Other India"
+
+[matching]
+# Which jobs appear on a candidate's board (based on their profile).
+show_from_score = 55              # 0-100; lower shows more jobs, higher shows only close matches
+experience_tolerance_years = 1.5  # a candidate this much below the asked experience still sees the job
+max_experience_gap_years = 3.0    # further below than this: the job is not shown
+fresher_batch_window = 2          # freshers: graduation in this year or up to this many years before

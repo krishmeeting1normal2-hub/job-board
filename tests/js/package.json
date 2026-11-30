@@ -1,0 +1,7 @@
+{
+  "name": "placement-job-board-web-tests",
+  "private": true,
+  "description": "Tests for the website only. The portal itself needs no Node.js.",
+  "scripts": { "test": "node --test filters.test.mjs page.test.mjs" },
+  "devDependencies": { "jsdom": "^25.0.0" }
+}

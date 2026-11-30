@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your profile - Placement Job Board</title>
+  <meta name="theme-color" content="#0b4a3f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <span class="brand" data-brand>Placement Job Board</span>
+      <nav class="top-nav">
+        <a href="index.html">My jobs</a>
+        <a href="profile.html" aria-current="page">Profile</a>
+        <button type="button" class="nav-btn" id="logout">Log out</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap narrow">
+    <div id="setup"></div>
+    <section class="intro">
+      <h1 id="p-title">Your profile</h1>
+      <p class="muted" id="p-sub">Your job list is built from this profile. Change it any time; your jobs update within a few minutes.</p>
+    </section>
+
+    <form id="profile-form" class="profile" hidden>
+      <fieldset id="resume-box">
+        <legend>Your resume</legend>
+        <p class="muted small">Upload your CV as a PDF or Word (.docx) file, up to 2 MB. The agent reads your skills,
+          tools, experience, previous roles and education from it and finds jobs to match. Only you and the placement agent can open the file.</p>
+        <div class="resume-row">
+          <label class="btn-secondary file-btn" for="resume-file"><span id="resume-btn-label">Upload resume</span>
+            <input type="file" id="resume-file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+          <span id="resume-status" class="resume-status" aria-live="polite"></span>
+        </div>
+        <div class="form-error" id="resume-error" role="alert" hidden></div>
+        <div id="resume-found" class="resume-found" hidden></div>
+        <div class="actions" id="resume-go" hidden>
+          <button type="button" class="btn" id="resume-jobs">Show my jobs</button>
+          <span class="muted small">You can also fill in or correct the details below.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Roles you are looking for</legend>
+        <p class="muted small">Choose up to 3. You will only see jobs for these roles and closely related ones. Leave empty to use the roles suggested from your resume.</p>
+        <div class="role-grid" id="roles"></div>
+        <div class="form-error" id="roles-error" role="alert" hidden></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your skills</legend>
+        <p class="muted small">Type a skill and press Enter. Skills from your resume are added automatically. Jobs that ask for these skills rank higher; a few missing skills are fine.</p>
+        <div class="tags" id="skill-box">
+          <input id="skill-input" list="skill-list" placeholder="e.g. Java" autocomplete="off" aria-label="Add a skill">
+        </div>
+        <datalist id="skill-list"></datalist>
+        <div class="form-error" id="skills-error" role="alert" hidden></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Experience</legend>
+        <div class="choice">
+          <label><input type="radio" name="level" value="fresher"> Fresher</label>
+          <label><input type="radio" name="level" value="experienced"> Experienced</label>
+        </div>
+        <div id="exp-fields" class="row" hidden>
+          <label>Total experience (years)<input type="number" id="years" min="0" max="50" step="0.5" placeholder="2.5"></label>
+        </div>
+        <div id="fresher-fields" class="row" hidden>
+          <label>Graduation year<input type="number" id="grad" min="1990" max="2100" placeholder="2026"></label>
+          <label>Degree<input id="degree" placeholder="B.Tech / B.E / MCA"></label>
+        </div>
+        <div class="form-error" id="level-error" role="alert" hidden></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="row">
+          <label>Full name<input id="name" autocomplete="name"></label>
+          <label>Phone (optional)<input id="phone" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <p class="muted small" id="email-line"></p>
+      </fieldset>
+
+      <div class="form-error" id="save-error" role="alert" hidden></div>
+      <div class="actions"><button type="submit" class="btn" id="save">Save and show my jobs</button></div>
+    </form>
+  </main>
+
+  <script src="vendor/supabase-2.118.0.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

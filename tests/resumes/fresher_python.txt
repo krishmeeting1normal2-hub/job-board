@@ -1,0 +1,19 @@
+RAVI KUMAR
+Coimbatore, Tamil Nadu. ravi.k@example.com. 9876501234
+
+Career Objective
+Motivated fresher seeking an entry-level Python developer role.
+
+Education
+Bachelor of Technology in Information Technology, PSG College of Technology, 2022 - 2026, CGPA 8.4
+Higher Secondary, 2022, 91%
+
+Skills
+Python, Django, SQL, HTML, CSS, Git, Pandas
+
+Projects
+Library management system using Django and MySQL (2025)
+Sales dashboard in Power BI (2024)
+
+Internship
+Python Developer Intern, DataWorks, May 2025 - Jul 2025

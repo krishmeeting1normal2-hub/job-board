@@ -1,0 +1,23 @@
+ASHA RAO
+Bengaluru | asha.rao@example.com | +91 98765 43210
+
+Professional Summary
+Java developer with 4+ years of experience building Spring Boot microservices on AWS.
+
+Technical Skills
+Languages: Java, SQL, JavaScript
+Frameworks: Spring Boot, Hibernate, Microservices, REST APIs
+Tools: Git, Jenkins, Docker, Maven, Jira, Postman
+Cloud: AWS (EC2, S3)
+
+Work Experience
+Senior Software Engineer | Infotech Solutions, Bengaluru | Jun 2023 – Present
+- Built payment microservices with Spring Boot and Kafka
+Software Engineer at Acme Systems | Jul 2020 – May 2023
+- Developed REST APIs in Java; MySQL; CI with Jenkins
+
+Internships
+Java Intern | StartUp Labs | Jan 2020 – Jun 2020
+
+Education
+B.E. Computer Science, Anna University, Chennai — 2016 – 2020, CGPA 8.1

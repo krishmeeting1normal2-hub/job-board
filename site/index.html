@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My jobs - Placement Job Board</title>
+  <meta name="description" content="IT job openings matched to your profile, by city.">
+  <meta name="theme-color" content="#0b4a3f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to jobs</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <span class="brand" data-brand>Placement Job Board</span>
+      <nav class="top-nav">
+        <a href="index.html" aria-current="page">My jobs</a>
+        <a href="profile.html">Profile</a>
+        <button type="button" class="nav-btn" id="logout">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="setup"></div>
+    <div id="notice" class="note note-info" hidden></div>
+
+    <section class="intro" aria-live="polite">
+      <h1 id="headline">Your jobs</h1>
+      <p id="subline" class="muted"></p>
+    </section>
+
+    <div id="board" hidden>
+      <section aria-label="Location" class="locations" id="locations"></section>
+
+      <section class="controls" aria-label="Filters">
+        <div class="seg" role="group" aria-label="Posted" id="days"></div>
+        <label class="sel"><span class="sr">Work mode</span>
+          <select id="mode">
+            <option value="">Any work mode</option>
+            <option value="onsite">On-site</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="remote">Remote</option>
+          </select>
+        </label>
+        <label class="sel"><span class="sr">Sort</span>
+          <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="match">Best match first</option>
+          </select>
+        </label>
+      </section>
+
+      <div class="result-bar">
+        <p id="count" class="count"></p>
+        <div class="result-actions">
+          <button type="button" class="link-btn" id="clear" hidden>Clear filters</button>
+        </div>
+      </div>
+      <section id="results" aria-live="polite"></section>
+      <div class="more"><button type="button" id="more" class="btn-secondary" hidden>Show more jobs</button></div>
+    </div>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Jobs are collected every morning from company career pages and matched to your profile. Apply links open the company's own site.</p>
+  </footer>
+
+  <script src="vendor/supabase-2.118.0.js"></script>
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="filters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

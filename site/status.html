@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Career link report</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><div class="wrap top-row"><span class="brand">Placement Job Board</span><span class="updated" id="updated"></span></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Career link report</h1>
+      <p class="muted">What happened with each link in the Excel file during the last collection. For the placement team; candidates do not see this page.</p>
+    </section>
+    <div class="summary" id="summary"></div>
+    <section class="controls" aria-label="Filters">
+      <div class="seg" role="group" aria-label="Result" id="st-filter">
+        <button type="button" data-st="" aria-pressed="true">All</button>
+        <button type="button" data-st="ok" aria-pressed="false">Working</button>
+        <button type="button" data-st="empty" aria-pressed="false">No jobs found</button>
+        <button type="button" data-st="failed" aria-pressed="false">Failed</button>
+        <button type="button" data-st="blocked" aria-pressed="false">Blocked</button>
+        <button type="button" data-st="skipped" aria-pressed="false">Skipped</button>
+      </div>
+      <label class="search"><span class="sr">Search</span><input id="sq" type="search" placeholder="Search company or link"></label>
+      <a class="link-btn" href="data/link_report.csv" download>Download as CSV (opens in Excel)</a>
+    </section>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table class="report">
+        <thead><tr><th>Row</th><th>Company</th><th>Result</th><th class="num">Jobs on site</th><th class="num">Kept</th><th class="hide-sm">Details</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <section style="margin-top:28px;max-width:72ch">
+      <h2 style="font-size:19px">What to do with each result</h2>
+      <p><b class="st-ok">Working</b>: jobs were read. "Kept" can be lower than "Jobs on site" because jobs outside India, non-IT roles and internships are left out. Kept jobs then go to the candidates whose profile they match.</p>
+      <p><b class="st-empty">No jobs found</b>: the page opened but listed no jobs the collector can read. Many company sites load their job list with JavaScript. Open the page, click through to the company's job search, and if its address contains <code>myworkdayjobs.com</code>, <code>greenhouse.io</code>, <code>lever.co</code>, <code>smartrecruiters.com</code>, <code>ashbyhq.com</code> or <code>/sites/CX</code>, put that address in the Excel file instead.</p>
+      <p><b class="st-failed">Failed</b>: the page did not open (moved, removed, or very slow). Check the link in a browser and correct it in the Excel file.</p>
+      <p><b class="st-empty">Skipped</b>: the Excel cell is not a valid web address, or the same link appears twice. Fix or remove that row.</p>
+      <p><b class="st-blocked">Blocked</b>: the site refuses automated visitors, or it is a job portal such as Naukri or LinkedIn that does not allow collection. Use the company's own career page instead.</p>
+    </section>
+  </main>
+  <footer class="wrap foot"><p>Open this page at <code>/status.html</code> on the portal address.</p></footer>
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const LABEL = { ok: "Working", empty: "No jobs found", failed: "Failed", blocked: "Blocked", skipped: "Skipped" };
+    let rows = [], filter = "", q = "";
+    function draw() {
+      const n = q.toLowerCase();
+      const list = rows.filter((r) => (!filter || r.status === filter) && (!n || (r.company + " " + r.url).toLowerCase().includes(n)));
+      $("rows").innerHTML = list.map((r) => {
+        const dropped = Object.entries(r.dropped || {}).map(([k, v]) => `${esc(k)}: ${v}`).join(", ");
+        const detail = [r.how && r.status === "ok" ? `Read as ${esc(r.how)}` : "", dropped ? `Left out: ${dropped}` : "", esc(r.error)].filter(Boolean).join(". ");
+        return `<tr><td class="num">${r.row}</td><td><b>${esc(r.company || "(invalid link)")}</b><div class="url">${esc(r.url)}</div></td>
+          <td class="st-${r.status}">${LABEL[r.status]}</td><td class="num">${r.found}</td><td class="num">${r.kept}</td>
+          <td class="hide-sm">${detail}</td></tr>`;
+      }).join("") || '<tr><td colspan="6">No links match.</td></tr>';
+    }
+    fetch("data/sources_status.json", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+      rows = d.sources || [];
+      const s = d.stats || {};
+      $("updated").textContent = d.generated_at ? "Last collection " + new Date(d.generated_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) : "";
+      $("summary").innerHTML = [["Links checked", s.links], ["Working", s.links_working], ["No jobs found", s.links_empty],
+        ["Failed", s.links_failed], ["Blocked", s.links_blocked], ["Skipped in Excel", s.links_skipped], ["Open IT jobs", s.jobs]]
+        .map(([k, v]) => `<div><span class="muted">${k}</span><b>${(v || 0).toLocaleString("en-IN")}</b></div>`).join("");
+      if (!rows.length) $("rows").innerHTML = '<tr><td colspan="6">No collection has run yet. Run <code>python -m jobboard collect</code>.</td></tr>';
+      else draw();
+    }).catch(() => { $("rows").innerHTML = '<tr><td colspan="6">Report not available yet. Run <code>python -m jobboard collect</code>.</td></tr>'; });
+    $("st-filter").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      filter = b.dataset.st;
+      document.querySelectorAll("#st-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw();
+    });
+    $("sq").addEventListener("input", (e) => { q = e.target.value; draw(); });
+  })();
+  </script>
+</body>
+</html>

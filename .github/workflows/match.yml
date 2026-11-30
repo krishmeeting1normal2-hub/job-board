@@ -1,0 +1,33 @@
+# Prepares job boards for candidates who saved or changed their profile.
+# Runs every hour during the day, and right away when a candidate saves a profile
+# (started by the refresh-my-jobs function).
+name: Match candidates
+
+on:
+  schedule:
+    - cron: "15 1-17 * * *"   # hourly, 06:45 to 22:45 India time
+  workflow_dispatch:
+    inputs:
+      changed_only:
+        description: "Only candidates who changed their profile"
+        required: false
+        default: "true"
+
+concurrency:
+  group: job-board-db
+  cancel-in-progress: false
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Prepare job boards
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python -m jobboard match ${{ github.event.inputs.changed_only == 'false' && ' ' || '--changed-only' }}
